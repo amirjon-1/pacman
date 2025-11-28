@@ -25,17 +25,16 @@ class EightPuzzleSearchSpace(SearchSpace):
         zero_row = zero_pos[0, 0].item()
         zero_col = zero_pos[0, 1].item()
         
-        directions = [(-1, 0, "NORTH"), (1, 0, "SOUTH"), (0, -1, "WEST"), (0, 1, "EAST")]
+        directions = [(-1, 0, "North"), (1, 0, "South"), (0, -1, "West"), (0, 1, "East")]
 
         for rowChange, colChange, direction in directions:
             movRow = zero_row + rowChange
             movCol = zero_col + colChange
             if 0 <= movRow < 3 and 0 <= movCol < 3:
                 new_board = board.clone()
-                temp = new_board[movRow, movCol].item()
-                new_board[movRow, movCol] = new_board[zero_row, zero_col]
-                new_board[zero_row, zero_col] = temp
-                successors.append((EightPuzzleSearchSpace(new_board), direction, 1))
+                new_board[zero_row, zero_col], new_board[movRow, movCol] = new_board[movRow, movCol].clone(), new_board[zero_row, zero_col].clone()
+                successors.append((new_board, direction, 1))
+
         return successors
 
 example_eight_puzzles = [
@@ -75,5 +74,10 @@ if __name__ == "__main__":
         print("\nRunning A* search with your current heuristic:")
         result = a_star_search(space, eight_puzzle_heuristic)
         print(result)
+
+    # space = EightPuzzleSearchSpace(tensor([[4, 1, 3], [0, 2, 5], [7, 8, 6]]))
+    
+    # print(space.get_successors(space.get_start_state()))
+
 
 
